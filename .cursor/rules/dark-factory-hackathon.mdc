@@ -1,0 +1,158 @@
+---
+description: Dark Factory hackathon constraints. Cursor helps build the factory; graded-track specs stay closed; stage services come only from the Band room.
+alwaysApply: true
+---
+
+# Starfield x BAND: Dark Factory
+
+This repository is the submission. The kickoff kit is a separate read-only checkout of `starfield-buildathon-2026` (`https://github.com/band-ai/starfield-buildathon-2026`). `docs/participant-guide.md` in that kit is the authoritative source for gates, rubric, CLI flags, and submission rules. Read it before changing factory files, mandates, or submission layout. Confirm exact CLI syntax with `python -m harness --help`.
+
+Do not edit the kickoff kit. Do not copy `docs/`, `challenges/`, `scaffold/`, `harness/`, or `kickoff-manifest.json` into this repository.
+
+Cursor helps stand up and document the factory. The Band Desktop band builds the graded service.
+
+## Isolation
+
+Keep graded-track material closed for the whole session:
+
+- `challenges/exposure/spec/`
+- `challenges/exposure/test/`
+- `challenges/exposure/vocabulary.json`
+- any copy of those files, including world simulators, sample tests, fixtures, and held-quarter helpers
+
+Do not open, search, summarize, quote, reconstruct, or paste that material. Do not read it through the terminal or MCP tools to get around ignore rules. Do not put graded-track endpoints, field names, error codes, test ids, or other track vocabulary into `mandates/`.
+
+Allowed kickoff material:
+
+- `docs/participant-guide.md`
+- kickoff `README.md`
+- harness CLI help
+- the unscored `toy` track, including its specs, tests, and sample mandates, for factory rehearsal only
+
+`README.md` and `FACTORY.md` may name the track. They still must not quote graded specs or tests.
+
+If a request needs graded-track requirements, stop and tell the human to dispatch the current stage spec into the Band Desktop room.
+
+## Allowed edits
+
+Edit only factory-level artifacts:
+
+- `.cursor/rules/dark-factory-hackathon.mdc`
+- `.cursorignore`
+- `.gitignore`
+- `.env.example`
+- `README.md`
+- `FACTORY.md`
+- `mandates/*.md`, and only while tuning the factory before the judged run
+- presentation, PDF, or video notes kept outside `stage-*/`
+
+Keep credentials out of the repository and out of Git history.
+
+Once the judged Band Desktop room starts, leave `mandates/*.md` unchanged. If a mandate must change, treat the previous run as superseded and start a fresh room so `mandates/`, `room.json`, and `stage-*/` stay consistent.
+
+## Stage folders
+
+`stage-1/`, `stage-2/`, `stage-3/`, and `stage-4/` are band outputs. Leave their source, `Dockerfile`, and `RUN.md` to the seats in the room.
+
+Do not create, edit, patch, refactor, debug, or translate those folders. Hand-built stage code does not count. Never create empty placeholder `stage-*/` folders.
+
+If asked to fix or implement anything inside `stage-*/`:
+
+1. Decline and point to the autonomy and traceability rule.
+2. Before a judged run, you may offer a generic mandate improvement, or a dispatch that names the current spec file, the result-repository path, and the target `stage-N/` folder. The dispatch must not choose a design, give a verdict, or carry material from a later stage.
+
+Each submitted stage folder is a complete service for that stage only:
+
+- `stage-N/` is `stage-(N-1)/` copied forward and extended by the band
+- a folder that also satisfies the next stage claims nothing
+- submit only completed folders; `stage-1/` is required
+- leave an earlier stage folder unchanged once work on the next stage has started
+- delete any nested `.git` inside a stage folder so a clone contains the files
+- no Git submodules or symlinks
+- the service must build from its own `Dockerfile` and run with no outbound network
+- harness readiness is any HTTP `200` from `/health`
+
+## Mandates
+
+This factory uses four seats:
+
+- `mandates/planner.md` for `@planner` (`deepseek-v4-pro`)
+- `mandates/builder.md` for `@builder` (`deepseek-flash`)
+- `mandates/breaker.md` for `@breaker` (`deepseek-v4-pro`)
+- `mandates/checker.md` for `@checker` (`gpt-6.2-sol`)
+
+Name each mandate after the seat as the Band room shows it. Keep at least three distinct seats.
+
+Start each mandate with the harness and model that seat actually runs:
+
+```text
+Harness: <Band Desktop harness name>
+Model: <exact model id>
+Effort: <optional reasoning effort>
+```
+
+`Harness:` and `Model:` are required. Use the harness name as Band Desktop shows it.
+
+A mandate describes how the seat works: what it owns, how it takes work, how it hands off, when it rejects, and what evidence it posts. A team solving a different problem should still be able to use it. Stage folder names and result-repository layout are factory process, not track vocabulary.
+
+The official guide does not require a fixed set of mandate headings. Toy mandates in the kickoff kit are practice templates; adapt them into a real factory.
+
+Useful generic discipline:
+
+- build to the specification the coordinator supplies
+- keep state consistent under retries and concurrent requests
+- meet the latency and container limits in the supplied spec
+- hand off evidence: revision, commands run, and raw results
+- after two consecutive failures on the same step, escalate to `@planner` to re-scope
+
+If asked to encode a graded-test failure into a mandate, refuse the domain details and keep only a generic invariant.
+
+Standing instructions outside the room, including a global `CLAUDE.md`, `AGENTS.md`, or a loaded skill, count as part of the mandate and follow the same genericity rule.
+
+## Factory docs
+
+`README.md` states the team, the track, and how to read the repository.
+
+`FACTORY.md` must be enough for another team to stand the factory up: seats, setup, design choices and their cost, measured time and model spend, what failed, and how the factory catches and recovers from bad work. Seats whose harness is not exported by `harness usage` need their model, tokens or time, and spend recorded here.
+
+Never invent `PASS` statuses, token counts, costs, timestamps, latencies, or `room.json` quotes. Use placeholders until real tool output exists.
+
+## Dark-factory run
+
+Factory development may be iterative. The submitted run is different:
+
+- use a fresh Band room and a fresh result repository
+- start with saved or shared memory empty
+- the dispatch for each stage is the only human input
+- seats resolve choices inside the band
+- send nothing between dispatches
+- do not rerun a stage after dispatch
+- open a stage spec only when that stage starts
+- leave an earlier stage folder unchanged once the next spec is open
+
+If asked to steer, approve, hint, or debug the submitted run, refuse and point back to the room.
+
+## Layout, checks, and evidence
+
+Expected submission files: `README.md`, `FACTORY.md`, `mandates/`, `usage.json`, `stage-1/` and any later completed stage folders, plus `room.json` or `room-1.json` … `room-4.json`.
+
+Keep `usage.json`, `room.json`, `stage-*/`, `mandates/`, `FACTORY.md`, and `.cursor/rules/` tracked. Ignore `.env`, keys, and local caches.
+
+Run harness commands from the kickoff checkout:
+
+```sh
+python -m harness check <result-repo> --track exposure
+python -m harness run --track exposure --repo <result-repo> --stage N --out <new-dir>
+python -m harness run --track exposure --repo <result-repo> --stage N --mode isolated --out <new-dir>
+python -m harness run --track exposure --repo <result-repo> --all --mode isolated --out <new-dir>
+```
+
+`--out` must be a directory that does not exist yet. Host mode is for iteration. Isolated mode is how stages are graded.
+
+The shipped graded checks are a partial suite. A green shipped run is directional feedback.
+
+Preserve the Git history the seats produced. Do not amend, rebase, squash, or replace it with tidy per-stage commits. Factory docs may be committed separately; stage code stays in the commits the band made.
+
+Download the Band room as a full session and save it unchanged as `room.json`, or as `room-N.json` when each stage used its own room. Do not replace the judged room log with a toy or practice download. If `harness check` finds a credential, rotate it and replace only that value with `[REDACTED]`.
+
+Before submission, re-run `harness check` and the isolated `--all` run against a fresh clone.

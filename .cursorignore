@@ -1,1 +1,10 @@
 .env
+**/.env
+**/.env.*
+!**/.env.example
+**/starfield-buildathon-2026/challenges/exposure/spec/
+**/starfield-buildathon-2026/challenges/exposure/test/
+**/starfield-buildathon-2026/challenges/exposure/vocabulary.json
+**/challenges/exposure/spec/
+**/challenges/exposure/test/
+**/challenges/exposure/vocabulary.json
